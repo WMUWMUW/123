@@ -1,0 +1,66 @@
+<view class="page" wx:if="{{authState === 'signed-in'}}">
+  <view class="profile-head">
+    <view class="avatar">{{user.initial}}</view>
+    <view class="profile-info">
+      <text class="p-name">{{user.name || '校园用户'}}</text>
+      <text class="p-sub">{{user.email || '已登录'}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">我的身份</view>
+    <view class="role-list">
+      <text class="tag">顾客</text>
+      <text class="tag" wx:if="{{roles.indexOf('merchant') >= 0}}">入驻商家</text>
+      <text class="tag" wx:if="{{roles.indexOf('rider') >= 0}}">配送骑手</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">商家与配送</view>
+    <view class="menu-item" bindtap="goAdmin">
+      <view class="menu-icon">🏪</view>
+      <view class="menu-text">
+        <text class="menu-title">{{myMerchant ? '商家管理后台' : '申请商家入驻'}}</text>
+        <text class="muted">{{myMerchant ? myMerchant.name + ' · 管理菜品与接单' : '开设你的校园店铺'}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="menu-item" bindtap="goRider">
+      <view class="menu-icon">🛵</view>
+      <view class="menu-text">
+        <text class="menu-title">{{myRider ? '骑手接单大厅' : '申请成为骑手'}}</text>
+        <text class="muted">{{myRider ? '开始抢单配送赚收入' : '加入配送团队'}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="menu-item" data-url="/pages/orders/orders" bindtap="navigate">
+      <view class="menu-icon">📋</view>
+      <view class="menu-text">
+        <text class="menu-title">我的订单</text>
+        <text class="muted">查看全部订单与配送进度</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">配送说明</view>
+    <view class="desc-row">📍 定点配送：骑手送至你选择的校园取餐点</view>
+    <view class="desc-row">⏰ 预定配送：可提前预定送达时段</view>
+    <view class="desc-row">🔔 派送通知：骑手取餐后自动通知你</view>
+    <view class="desc-row">✅ 送达通知：送达后第一时间提醒</view>
+  </view>
+
+  <view class="logout-btn" bindtap="doLogout">退出登录</view>
+</view>
+
+<view class="page auth-page" wx:elif="{{authState === 'checking'}}">
+  <view class="loading">正在检查登录状态…</view>
+</view>
+
+<view class="page auth-page" wx:else>
+  <login-panel bind:signedin="onSignedIn" />
+</view>

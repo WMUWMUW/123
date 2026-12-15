@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "订单",
+  "usingComponents": {
+    "login-panel": "../../components/login-panel/login-panel"
+  }
+}

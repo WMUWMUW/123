@@ -1,0 +1,19 @@
+# 依赖
+node_modules/
+miniprogram_npm/
+
+# WorkBuddy 内部数据 / 应用标识
+.workbuddy/
+*.genie
+*.privacy.json
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+
+# 临时文件
+validate.js
+*.tmp

@@ -1,0 +1,104 @@
+.profile-head {
+  display: flex;
+  align-items: center;
+  padding: 32rpx 28rpx;
+  margin-bottom: 20rpx;
+  background: linear-gradient(120deg, #ff9a5b, #ff5a36);
+  border-radius: 24rpx;
+  color: #ffffff;
+}
+
+.avatar {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  font-weight: 700;
+}
+
+.profile-info {
+  margin-left: 24rpx;
+}
+
+.p-name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 800;
+}
+
+.p-sub {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  opacity: 0.85;
+}
+
+.role-list {
+  display: flex;
+  margin-top: 16rpx;
+  flex-wrap: wrap;
+}
+
+.role-list .tag {
+  margin-right: 16rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.menu-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  background: #fff2ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.menu-text {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.menu-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.menu-arrow {
+  font-size: 40rpx;
+  color: #c5c9d0;
+}
+
+.desc-row {
+  padding: 10rpx 0;
+  font-size: 26rpx;
+  color: #646a73;
+}
+
+.logout-btn {
+  margin-top: 32rpx;
+  padding: 26rpx;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 16rpx;
+  color: #d54941;
+  font-size: 30rpx;
+}
+
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

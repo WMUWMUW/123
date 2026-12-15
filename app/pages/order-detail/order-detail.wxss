@@ -1,0 +1,154 @@
+.page {
+  padding-bottom: 160rpx;
+}
+
+.status-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 44rpx;
+  background: linear-gradient(160deg, #ff9a5b, #ff5a36);
+  border-radius: 24rpx;
+  color: #ffffff;
+}
+
+.status-icon {
+  font-size: 72rpx;
+}
+
+.status-title {
+  margin-top: 12rpx;
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.status-card .muted {
+  margin-top: 10rpx;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 24rpx;
+}
+
+.rider-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: #e8f3ff;
+  font-size: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rider-info {
+  margin-left: 20rpx;
+}
+
+.rider-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.timeline {
+  padding-left: 8rpx;
+}
+
+.tl-item {
+  display: flex;
+  position: relative;
+  padding-bottom: 36rpx;
+}
+
+.tl-item:last-child {
+  padding-bottom: 0;
+}
+
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: 11rpx;
+  top: 24rpx;
+  bottom: 0;
+  width: 2rpx;
+  background: #e5e8eb;
+}
+
+.tl-item:last-child::before {
+  display: none;
+}
+
+.tl-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #d8dbe0;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+  z-index: 1;
+}
+
+.tl-done .tl-dot {
+  background: #ff6a3d;
+}
+
+.tl-content {
+  margin-left: 20rpx;
+}
+
+.tl-label {
+  display: block;
+  font-size: 28rpx;
+  color: #8a9099;
+}
+
+.tl-done .tl-label {
+  color: #1f2329;
+  font-weight: 600;
+}
+
+.info-row,
+.line-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  font-size: 28rpx;
+}
+
+.total {
+  font-size: 38rpx;
+}
+
+.action-bar {
+  position: fixed;
+  left: 20rpx;
+  right: 20rpx;
+  bottom: 24rpx;
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-primary,
+.action-ghost {
+  flex: 1;
+  padding: 22rpx 0;
+  border-radius: 44rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.action-primary {
+  background: #ff6a3d;
+  color: #ffffff;
+}
+
+.action-primary.full {
+  flex: none;
+  width: 100%;
+}
+
+.action-ghost {
+  background: #ffffff;
+  color: #646a73;
+  border: 1rpx solid #e5e8eb;
+}

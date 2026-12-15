@@ -1,0 +1,149 @@
+.hero {
+  padding: 12rpx 8rpx 24rpx;
+}
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.hero-title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 800;
+  color: #1f2329;
+}
+
+.hero-sub {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: #8a9099;
+}
+
+.hero-badge {
+  padding: 12rpx 22rpx;
+  background: #fff2ed;
+  color: #ff6a3d;
+  font-size: 24rpx;
+  font-weight: 600;
+  border-radius: 32rpx;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  margin-top: 28rpx;
+  padding: 20rpx 26rpx;
+  background: #ffffff;
+  border-radius: 40rpx;
+}
+
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 16rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.cat-scroll {
+  white-space: nowrap;
+  margin: 8rpx 0 20rpx;
+}
+
+.cat-list {
+  display: inline-flex;
+}
+
+.cat-item {
+  padding: 14rpx 28rpx;
+  margin-right: 16rpx;
+  font-size: 26rpx;
+  color: #646a73;
+  background: #ffffff;
+  border-radius: 32rpx;
+}
+
+.cat-active {
+  background: #ff6a3d;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.merchant-list {
+  margin-top: 4rpx;
+}
+
+.m-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.m-logo {
+  display: flex;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 20rpx;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m-emoji {
+  font-size: 60rpx;
+}
+
+.m-info {
+  flex: 1;
+  margin-left: 22rpx;
+  min-width: 0;
+}
+
+.m-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  max-width: 340rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.m-desc {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #8a9099;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.m-meta {
+  display: flex;
+  margin-top: 14rpx;
+}
+
+.m-meta .muted {
+  margin-right: 24rpx;
+}
+
+.retry {
+  margin-top: 16rpx;
+  color: #ff6a3d;
+  text-decoration: underline;
+}
+
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

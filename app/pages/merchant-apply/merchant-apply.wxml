@@ -1,0 +1,56 @@
+<view class="page" wx:if="{{authState === 'signed-in'}}">
+  <view class="intro">
+    <view class="intro-icon">🏪</view>
+    <text class="intro-title">商家入驻</text>
+    <text class="intro-sub">开设你的校园店铺，把美味送到同学楼下</text>
+  </view>
+
+  <view class="card form-card">
+    <view class="form-row">
+      <text class="form-label">店铺名称</text>
+      <input class="form-input" placeholder="例如：阿强黄焖鸡" value="{{name}}" bindinput="onNameInput" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">经营品类</text>
+      <picker range="{{categories}}" value="{{catIndex}}" bindchange="onCatChange">
+        <view class="picker-value">{{categories[catIndex]}} ›</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text class="form-label">联系电话</text>
+      <input class="form-input" type="number" maxlength="11" placeholder="骑手取餐联系" value="{{phone}}" bindinput="onPhoneInput" />
+    </view>
+    <view class="form-row column">
+      <text class="form-label">店铺简介</text>
+      <textarea class="form-textarea" placeholder="简单介绍你的店铺和招牌菜（选填）" value="{{description}}" bindinput="onDescInput" maxlength="100" />
+    </view>
+  </view>
+
+  <view class="tips">
+    <view class="tips-title">入驻说明</view>
+    <view class="tips-row">· 入驻后可在商家后台上架菜品、处理订单</view>
+    <view class="tips-row">· 顾客下单支付后，你会收到新订单通知</view>
+    <view class="tips-row">· 备好餐后标记完成，骑手即可取餐配送</view>
+  </view>
+
+  <view wx:if="{{error}}" class="error-banner">{{error}}</view>
+
+  <view class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submit">{{submitting ? '提交中…' : '提交入驻申请'}}</view>
+</view>
+
+<view class="page" wx:elif="{{authState === 'has-merchant'}}">
+  <view class="card">
+    <text class="title">你已入驻</text>
+    <view class="divider"></view>
+    <text class="muted">当前店铺：{{existing.name}}</text>
+    <view class="submit-btn" bindtap="goAdmin">进入商家后台</view>
+  </view>
+</view>
+
+<view class="page auth-page" wx:elif="{{authState === 'checking'}}">
+  <view class="loading">正在检查登录状态…</view>
+</view>
+
+<view class="page auth-page" wx:else>
+  <login-panel bind:signedin="onSignedIn" />
+</view>

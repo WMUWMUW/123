@@ -1,0 +1,48 @@
+<view class="page">
+  <view wx:if="{{error && !order}}" class="error-banner">{{error}}</view>
+
+  <view wx:if="{{order}}" class="pay-card">
+    <view class="pay-amount">
+      <text class="pay-label">待支付金额</text>
+      <text class="money pay-num">{{total}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="between pay-row">
+      <text class="muted">订单号</text>
+      <text class="order-no">{{order.order_no}}</text>
+    </view>
+    <view class="between pay-row">
+      <text class="muted">商家</text>
+      <text>{{order.merchant_name}}</text>
+    </view>
+    <view class="between pay-row">
+      <text class="muted">配送至</text>
+      <text>{{order.delivery_point}}</text>
+    </view>
+    <view wx:if="{{order.reserve_time}}" class="between pay-row">
+      <text class="muted">预定送达</text>
+      <text>{{order.reserve_time}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{order}}">
+    <view class="section-title">支付方式</view>
+    <view class="pay-method row">
+      <view class="method-icon">💬</view>
+      <view class="method-info">
+        <text class="method-name">微信支付（模拟）</text>
+        <text class="muted">演示环境，点击确认即完成支付</text>
+      </view>
+      <view class="radio checked">✓</view>
+    </view>
+  </view>
+
+  <view wx:if="{{error && order}}" class="error-banner">{{error}}</view>
+
+  <view class="pay-tip">本页面为演示支付，不会产生真实扣款。接入真实支付需配置微信支付商户号。</view>
+
+  <view class="pay-bottom">
+    <view class="bottom-amount">实付 <text class="money big">{{total}}</text></view>
+    <view class="pay-btn {{paying ? 'disabled' : ''}}" bindtap="pay">{{paying ? '支付中…' : '确认支付'}}</view>
+  </view>
+</view>

@@ -1,0 +1,56 @@
+<view class="page merchant-page" wx:if="{{!loading}}">
+  <view class="m-header" wx:if="{{merchant}}">
+    <text class="m-title">{{merchant.name}}</text>
+    <text class="muted">{{merchant.description || '为你提供美味校园餐'}}</text>
+  </view>
+
+  <view wx:if="{{error}}" class="error-banner">{{error}}</view>
+  <view wx:elif="{{dishGroups.length === 0}}" class="empty">
+    <text class="empty-icon">🍽️</text>
+    <text class="empty-text">该商家还没有上架菜品</text>
+  </view>
+
+  <view wx:else class="menu-layout">
+    <scroll-view class="cat-side" scroll-y>
+      <view wx:for="{{dishGroups}}" wx:key="name"
+        class="side-item {{activeCategory === item.name ? 'side-active' : ''}}"
+        data-name="{{item.name}}" bindtap="onCategoryTap">{{item.name}}</view>
+    </scroll-view>
+
+    <scroll-view class="dish-side" scroll-y>
+      <view wx:for="{{dishGroups}}" wx:key="name" wx:if="{{activeCategory === item.name}}">
+        <view class="dish" wx:for="{{item.items}}" wx:for-item="d" wx:key="id">
+          <view class="dish-emoji">{{d.emoji}}</view>
+          <view class="dish-info">
+            <text class="dish-name">{{d.name}}</text>
+            <text class="dish-desc">{{d.description || ''}}</text>
+            <view class="between dish-bottom">
+              <text class="money dish-price">{{d.price}}</text>
+              <view class="stepper" wx:if="{{d.qty > 0}}">
+                <view class="step-btn" data-id="{{d.id}}" bindtap="minus">−</view>
+                <text class="step-num">{{d.qty}}</text>
+                <view class="step-btn plus" data-id="{{d.id}}" bindtap="plus">+</view>
+              </view>
+              <view wx:else class="add-btn" data-id="{{d.id}}" bindtap="plus">+</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="cart-bar" wx:if="{{cartCount > 0}}">
+    <view class="cart-summary">
+      <view class="cart-icon">🛒<text class="cart-badge">{{cartCount}}</text></view>
+      <view>
+        <text class="money cart-total">{{cartTotal}}</text>
+        <text class="muted"> 配送费结算时计算</text>
+      </view>
+    </view>
+    <view class="checkout-btn" bindtap="goCheckout">去结算</view>
+  </view>
+</view>
+
+<view class="page" wx:else>
+  <view class="loading">正在加载菜单…</view>
+</view>

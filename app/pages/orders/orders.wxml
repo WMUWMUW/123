@@ -1,0 +1,48 @@
+<view class="page" wx:if="{{authState === 'signed-in'}}">
+  <view class="role-tabs">
+    <view wx:for="{{tabs}}" wx:key="key"
+      class="role-tab {{activeTab === item.key ? 'role-active' : ''}}"
+      wx:if="{{item.key === 'customer' || availableRoles.indexOf(item.key) >= 0}}"
+      data-tab="{{item.key}}" bindtap="onTabTap">{{item.label}}</view>
+  </view>
+
+  <view class="filter-row">
+    <view wx:for="{{filters}}" wx:key="value"
+      class="filter-item {{activeFilter === item.value ? 'filter-active' : ''}}"
+      data-value="{{item.value}}" bindtap="onFilterTap">{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{activeTab === 'rider'}}" class="hall-entry" bindtap="goRiderHall">
+    <text>🛵 进入骑手接单大厅，查看可抢订单</text>
+    <text class="arrow">›</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">正在加载订单…</view>
+  <view wx:elif="{{error}}" class="error-banner">{{error}}</view>
+  <view wx:elif="{{displayOrders.length === 0}}" class="empty">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无订单</text>
+  </view>
+  <view wx:else>
+    <view class="order-card" wx:for="{{displayOrders}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="between order-head">
+        <text class="order-shop">{{item.merchant_name}}</text>
+        <text class="status-tag {{item.status === 'delivered' ? 'tag-green' : ''}}">{{item.statusText}}</text>
+      </view>
+      <view class="order-items">{{item.itemSummary}}</view>
+      <view class="between order-foot">
+        <text class="muted">{{item.created_at}}</text>
+        <text class="money">{{item.totalWithFee}}</text>
+      </view>
+      <view wx:if="{{item.reserve_time}}" class="reserve-mark">⏰ 预定 {{item.reserve_time}}</view>
+    </view>
+  </view>
+</view>
+
+<view class="page auth-page" wx:elif="{{authState === 'checking'}}">
+  <view class="loading">正在检查登录状态…</view>
+</view>
+
+<view class="page auth-page" wx:else>
+  <login-panel bind:signedin="onSignedIn" />
+</view>

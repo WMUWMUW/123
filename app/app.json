@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/orders/orders",
+    "pages/messages/messages",
+    "pages/profile/profile",
+    "pages/merchant/merchant",
+    "pages/checkout/checkout",
+    "pages/payment/payment",
+    "pages/order-detail/order-detail",
+    "pages/merchant-apply/merchant-apply",
+    "pages/merchant-admin/merchant-admin",
+    "pages/rider-apply/rider-apply",
+    "pages/rider-hall/rider-hall"
+  ],
+  "window": {
+    "navigationBarTitleText": "校园配送",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f7fa",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#8a9099",
+    "selectedColor": "#ff6a3d",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/orders/orders", "text": "订单" },
+      { "pagePath": "pages/messages/messages", "text": "消息" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,46 @@
+<view class="page" wx:if="{{authState === 'signed-in'}}">
+  <view class="intro">
+    <view class="intro-icon">🛵</view>
+    <text class="intro-title">成为配送骑手</text>
+    <text class="intro-sub">自由抢单，把校园美食送到同学楼下</text>
+  </view>
+
+  <view class="card form-card">
+    <view class="form-row">
+      <text class="form-label">姓名</text>
+      <input class="form-input" placeholder="你的真实姓名" value="{{name}}" bindinput="onNameInput" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">手机号</text>
+      <input class="form-input" type="number" maxlength="11" placeholder="联系与接单电话" value="{{phone}}" bindinput="onPhoneInput" />
+    </view>
+  </view>
+
+  <view class="tips">
+    <view class="tips-title">骑手说明</view>
+    <view class="tips-row">· 商家备好餐后，订单进入接单大厅</view>
+    <view class="tips-row">· 抢单成功后前往商家取餐并配送</view>
+    <view class="tips-row">· 送达后顾客收到通知，订单完成</view>
+  </view>
+
+  <view wx:if="{{error}}" class="error-banner">{{error}}</view>
+
+  <view class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submit">{{submitting ? '提交中…' : '立即加入'}}</view>
+</view>
+
+<view class="page" wx:elif="{{authState === 'has-rider'}}">
+  <view class="card">
+    <text class="title">你已是配送骑手</text>
+    <view class="divider"></view>
+    <text class="muted">骑手姓名：{{existing.name}}</text>
+    <view class="submit-btn" bindtap="goHall">进入接单大厅</view>
+  </view>
+</view>
+
+<view class="page auth-page" wx:elif="{{authState === 'checking'}}">
+  <view class="loading">正在检查登录状态…</view>
+</view>
+
+<view class="page auth-page" wx:else>
+  <login-panel bind:signedin="onSignedIn" />
+</view>

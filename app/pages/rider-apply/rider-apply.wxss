@@ -1,0 +1,89 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32rpx;
+}
+
+.intro-icon {
+  font-size: 80rpx;
+}
+
+.intro-title {
+  margin-top: 12rpx;
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.intro-sub {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #8a9099;
+}
+
+.form-card {
+  padding: 12rpx 28rpx;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f2f3f5;
+}
+
+.form-row:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  width: 150rpx;
+  font-size: 28rpx;
+  color: #646a73;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.tips {
+  margin-top: 28rpx;
+  padding: 24rpx 28rpx;
+  background: #fff8f0;
+  border-radius: 16rpx;
+}
+
+.tips-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #b07a3c;
+  margin-bottom: 12rpx;
+}
+
+.tips-row {
+  font-size: 24rpx;
+  color: #a8794a;
+  line-height: 1.9;
+}
+
+.submit-btn {
+  margin-top: 32rpx;
+  padding: 26rpx;
+  text-align: center;
+  background: #ff6a3d;
+  color: #ffffff;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.submit-btn.disabled {
+  background: #d8dbe0;
+}
+
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

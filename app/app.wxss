@@ -1,0 +1,154 @@
+page {
+    min-height: 100%;
+    background: #f5f6f8;
+    color: #1f2329;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+button {
+    border-radius: 12rpx;
+}
+
+.page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 24rpx 24rpx 48rpx;
+}
+
+.card {
+    box-sizing: border-box;
+    padding: 28rpx;
+    border-radius: 20rpx;
+    background: #ffffff;
+    box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.card + .card {
+    margin-top: 20rpx;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+}
+
+.between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.title {
+    font-size: 32rpx;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 26rpx;
+    color: #8a9099;
+}
+
+.muted {
+    color: #8a9099;
+    font-size: 24rpx;
+}
+
+.primary-btn {
+    background: #ff6a3d;
+    color: #ffffff;
+    font-size: 30rpx;
+    font-weight: 600;
+    border-radius: 44rpx;
+    padding: 8rpx 0;
+}
+
+.primary-btn::after {
+    border: none;
+}
+
+.ghost-btn {
+    background: #fff2ed;
+    color: #ff6a3d;
+    font-size: 28rpx;
+    border-radius: 44rpx;
+}
+
+.ghost-btn::after {
+    border: none;
+}
+
+.tag {
+    display: inline-block;
+    padding: 6rpx 16rpx;
+    border-radius: 24rpx;
+    font-size: 22rpx;
+    background: #fff2ed;
+    color: #ff6a3d;
+}
+
+.tag-gray {
+    background: #f2f3f5;
+    color: #8a9099;
+}
+
+.tag-green {
+    background: #e8f8ef;
+    color: #18a058;
+}
+
+.divider {
+    height: 1rpx;
+    background: #f0f1f2;
+    margin: 20rpx 0;
+}
+
+.section-title {
+    font-size: 30rpx;
+    font-weight: 700;
+    margin: 28rpx 4rpx 16rpx;
+}
+
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 120rpx 40rpx;
+    color: #a5aab2;
+}
+
+.empty-icon {
+    font-size: 96rpx;
+    margin-bottom: 24rpx;
+}
+
+.empty-text {
+    font-size: 28rpx;
+}
+
+.loading {
+    text-align: center;
+    padding: 80rpx 0;
+    color: #8a9099;
+    font-size: 26rpx;
+}
+
+.error-banner {
+    padding: 24rpx;
+    border-radius: 16rpx;
+    background: #fff0ee;
+    color: #d54941;
+    font-size: 26rpx;
+    margin-bottom: 20rpx;
+}
+
+.money {
+    color: #ff4d2f;
+    font-weight: 700;
+}
+
+.money::before {
+    content: '¥';
+    font-size: 0.8em;
+    margin-right: 2rpx;
+}

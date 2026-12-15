@@ -1,0 +1,114 @@
+.role-tabs {
+  display: flex;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.role-tab {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 28rpx;
+  color: #646a73;
+  border-radius: 14rpx;
+}
+
+.role-active {
+  background: #ff6a3d;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.filter-row {
+  display: flex;
+  margin-bottom: 20rpx;
+  overflow-x: auto;
+}
+
+.filter-item {
+  padding: 12rpx 26rpx;
+  margin-right: 16rpx;
+  font-size: 26rpx;
+  color: #646a73;
+  background: #ffffff;
+  border-radius: 28rpx;
+  flex-shrink: 0;
+}
+
+.filter-active {
+  background: #fff2ed;
+  color: #ff6a3d;
+  font-weight: 600;
+}
+
+.hall-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 28rpx;
+  margin-bottom: 20rpx;
+  background: linear-gradient(100deg, #ff9a5b, #ff5a36);
+  border-radius: 16rpx;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.hall-entry .arrow {
+  font-size: 40rpx;
+}
+
+.order-card {
+  padding: 24rpx 28rpx;
+  margin-bottom: 20rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.order-head {
+  margin-bottom: 14rpx;
+}
+
+.order-shop {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.status-tag {
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  background: #fff2ed;
+  color: #ff6a3d;
+  font-size: 22rpx;
+}
+
+.order-items {
+  font-size: 26rpx;
+  color: #646a73;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.order-foot {
+  margin-top: 16rpx;
+}
+
+.order-foot .muted {
+  font-size: 22rpx;
+}
+
+.reserve-mark {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #b07a3c;
+}
+
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,10 @@
+{
+  "name": "campus-delivery-miniprogram",
+  "version": "1.0.0",
+  "description": "校园配送小程序：点餐下单、预定、定点配送、商家入驻、骑手派送",
+  "private": true,
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "dev",
+    "@tencent-ai/workbuddy-analytics": "latest"
+  }
+}

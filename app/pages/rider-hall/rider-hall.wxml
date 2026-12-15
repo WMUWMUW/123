@@ -1,0 +1,74 @@
+<view class="page" wx:if="{{authState === 'signed-in'}}">
+  <view class="hall-head">
+    <view class="head-icon">🛵</view>
+    <view>
+      <text class="head-title">骑手接单大厅</text>
+      <text class="muted">{{riderName}} · 在线接单中</text>
+    </view>
+  </view>
+
+  <view class="role-tabs">
+    <view class="role-tab {{activeTab === 'available' ? 'role-active' : ''}}" data-tab="available" bindtap="onTabTap">可接订单（{{availableOrders.length}}）</view>
+    <view class="role-tab {{activeTab === 'mine' ? 'role-active' : ''}}" data-tab="mine" bindtap="onTabTap">我的配送（{{myOrders.length}}）</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:elif="{{error}}" class="error-banner">{{error}}</view>
+
+  <!-- 可接订单 -->
+  <block wx:if="{{activeTab === 'available'}}">
+    <view wx:if="{{availableOrders.length === 0}}" class="empty">
+      <text class="empty-icon">📦</text>
+      <text class="empty-text">暂无待取餐订单，稍后再看看</text>
+    </view>
+    <view class="order-card" wx:for="{{availableOrders}}" wx:key="id">
+      <view class="between">
+        <text class="order-shop">{{item.merchant_name}}</text>
+        <text class="tag">待取餐</text>
+      </view>
+      <view class="order-items">{{item.itemSummary}}</view>
+      <view class="info-line">📍 送至：{{item.delivery_point}}</view>
+      <view class="info-line" wx:if="{{item.reserve_time}}">⏰ 预定：{{item.reserve_time}}</view>
+      <view class="between grab-row">
+        <text class="money">{{item.totalWithFee}}</text>
+        <view class="grab-btn {{grabbingId === item.id ? 'disabled' : ''}}" data-id="{{item.id}}" bindtap="grab">
+          {{grabbingId === item.id ? '抢单中…' : '立即抢单'}}
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 我的配送 -->
+  <block wx:else>
+    <view wx:if="{{myOrders.length === 0}}" class="empty">
+      <text class="empty-icon">🛵</text>
+      <text class="empty-text">还没有配送中的订单</text>
+    </view>
+    <view class="order-card" wx:for="{{myOrders}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="between">
+        <text class="order-shop">{{item.merchant_name}}</text>
+        <text class="tag tag-green">配送中</text>
+      </view>
+      <view class="order-items">{{item.itemSummary}}</view>
+      <view class="info-line">📍 送至：{{item.delivery_point}}</view>
+      <view class="info-line">👤 {{item.contact_name}} {{item.contact_phone}}</view>
+      <view class="order-hint">点击查看并确认送达 ›</view>
+    </view>
+  </block>
+</view>
+
+<view class="page" wx:elif="{{authState === 'no-rider'}}">
+  <view class="card">
+    <text class="title">还不是骑手</text>
+    <text class="muted">加入配送团队后即可抢单配送</text>
+    <view class="submit-btn" bindtap="goApply">申请成为骑手</view>
+  </view>
+</view>
+
+<view class="page auth-page" wx:elif="{{authState === 'checking'}}">
+  <view class="loading">正在检查登录状态…</view>
+</view>
+
+<view class="page auth-page" wx:else>
+  <login-panel bind:signedin="onSignedIn" />
+</view>

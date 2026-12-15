@@ -1,0 +1,94 @@
+<view class="page">
+  <view class="card">
+    <view class="section-label">配送商家</view>
+    <view class="between" wx:if="{{draft}}">
+      <text class="title">{{draft.merchantName}}</text>
+      <text class="muted">共 {{draft.items.length}} 种菜品</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-label">配送方式</view>
+    <view class="seg">
+      <view wx:for="{{scheduleTypes}}" wx:key="key"
+        class="seg-item {{scheduleIndex === index ? 'seg-active' : ''}}"
+        data-idx="{{index}}" bindtap="onScheduleTap">{{item.label}}</view>
+    </view>
+
+    <view wx:if="{{scheduleIndex === 1}}" class="reserve-box">
+      <picker mode="date" value="{{reserveDate}}" bindchange="onDateChange">
+        <view class="picker-row">
+          <text>预定日期</text>
+          <text class="picker-value">{{reserveDate}} ›</text>
+        </view>
+      </picker>
+      <picker range="{{timeSlots}}" value="{{slotIndex}}" bindchange="onSlotChange">
+        <view class="picker-row">
+          <text>送达时段</text>
+          <text class="picker-value">{{timeSlots[slotIndex]}} ›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-label">定点配送 · 选择取餐点</view>
+    <picker range="{{points}}" range-key="name" value="{{pointIndex}}" bindchange="onPointChange">
+      <view class="picker-row">
+        <text>{{pointIndex >= 0 ? points[pointIndex].name : '请选择楼下取餐点'}}</text>
+        <text class="picker-value">{{pointIndex >= 0 ? points[pointIndex].location : '›'}}</text>
+      </view>
+    </picker>
+    <view wx:if="{{pointIndex >= 0}}" class="point-tip">骑手将送到：{{points[pointIndex].location}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-label">联系信息</view>
+    <view class="form-row">
+      <text class="form-label">联系人</text>
+      <input class="form-input" placeholder="怎么称呼你" value="{{contactName}}" bindinput="onNameInput" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">手机号</text>
+      <input class="form-input" type="number" maxlength="11" placeholder="骑手送餐联系电话" value="{{contactPhone}}" bindinput="onPhoneInput" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">备注</text>
+      <input class="form-input" placeholder="口味、餐具等（选填）" value="{{note}}" bindinput="onNoteInput" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-label">订单明细</view>
+    <view class="line-item" wx:for="{{draft.items}}" wx:key="dish_id">
+      <text>{{item.name}} × {{item.qty}}</text>
+      <text class="money">{{item.price * item.qty}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="between">
+      <text class="muted">菜品小计</text>
+      <text class="money">{{draft.totalAmount}}</text>
+    </view>
+    <view class="between fee-row">
+      <text class="muted">配送费</text>
+      <text class="money">2</text>
+    </view>
+    <view class="divider"></view>
+    <view class="between">
+      <text class="title">合计</text>
+      <text class="money total">{{draft.totalAmount + 2}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{error}}" class="error-banner">{{error}}</view>
+
+  <view class="submit-bar">
+    <view class="submit-total">
+      <text class="muted">待支付 </text>
+      <text class="money big">{{draft.totalAmount + 2}}</text>
+    </view>
+    <view class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submitOrder">
+      {{submitting ? '提交中…' : '提交订单'}}
+    </view>
+  </view>
+</view>

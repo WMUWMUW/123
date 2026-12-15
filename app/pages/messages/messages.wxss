@@ -1,0 +1,75 @@
+.head-row {
+  padding: 8rpx 8rpx 24rpx;
+}
+
+.mark-all {
+  font-size: 26rpx;
+  color: #ff6a3d;
+}
+
+.msg-item {
+  position: relative;
+  display: flex;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  background: #ffffff;
+  border-radius: 18rpx;
+}
+
+.msg-unread {
+  background: #fffaf7;
+}
+
+.msg-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  background: #fff2ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.msg-body {
+  flex: 1;
+  margin-left: 20rpx;
+  min-width: 0;
+}
+
+.msg-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.msg-content {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #646a73;
+  line-height: 1.5;
+}
+
+.msg-link {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #ff6a3d;
+}
+
+.unread-dot {
+  position: absolute;
+  top: 28rpx;
+  right: 24rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #ff4d2f;
+}
+
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

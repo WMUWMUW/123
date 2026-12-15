@@ -1,0 +1,79 @@
+<view class="page">
+  <view wx:if="{{error && !order}}" class="error-banner">{{error}}</view>
+
+  <block wx:if="{{order}}">
+    <view class="status-card">
+      <view class="status-icon">🛵</view>
+      <text class="status-title">{{statusText}}</text>
+      <text class="muted" wx:if="{{order.schedule_type === 'reserve'}}">预定 {{order.reserve_time}} 送达</text>
+      <text class="muted" wx:else>订单号 {{order.order_no}}</text>
+    </view>
+
+    <view class="card" wx:if="{{riderInfo}}">
+      <view class="section-label">派送骑手</view>
+      <view class="row">
+        <view class="rider-avatar">🧑‍✈️</view>
+        <view class="rider-info">
+          <text class="rider-name">{{riderInfo.name}}</text>
+          <text class="muted">联系电话 {{riderInfo.phone}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-label">配送进度</view>
+      <view class="timeline">
+        <view class="tl-item {{index <= step ? 'tl-done' : ''}}" wx:for="{{steps}}" wx:key="label">
+          <view class="tl-dot"></view>
+          <view class="tl-content">
+            <text class="tl-label">{{item.label}}</text>
+            <text class="muted" wx:if="{{item.time}}">{{item.time}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-label">配送信息</view>
+      <view class="info-row"><text class="muted">取餐点</text><text>{{order.delivery_point}}</text></view>
+      <view class="info-row"><text class="muted">联系人</text><text>{{order.contact_name}} {{order.contact_phone}}</text></view>
+      <view class="info-row" wx:if="{{order.delivery_note}}"><text class="muted">备注</text><text>{{order.delivery_note}}</text></view>
+      <view class="info-row"><text class="muted">商家</text><text>{{order.merchant_name}}</text></view>
+    </view>
+
+    <view class="card">
+      <view class="section-label">菜品明细</view>
+      <view class="line-item" wx:for="{{items}}" wx:key="dish_id">
+        <text>{{item.name}} × {{item.qty}}</text>
+        <text>¥{{item.price * item.qty}}</text>
+      </view>
+      <view class="divider"></view>
+      <view class="between">
+        <text class="title">实付</text>
+        <text class="money total">{{order.total_amount + 2}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{error}}" class="error-banner">{{error}}</view>
+
+    <view class="action-bar">
+      <!-- 顾客操作 -->
+      <block wx:if="{{isMine && order.status === 'unpaid'}}">
+        <view class="action-ghost" bindtap="cancelOrder">取消订单</view>
+        <view class="action-primary" bindtap="goPay">去支付</view>
+      </block>
+      <view wx:elif="{{isMine && order.status === 'delivered'}}" class="action-primary full">订单已送达</view>
+
+      <!-- 商家操作 -->
+      <block wx:if="{{isMerchant && order.status === 'paid'}}">
+        <view class="action-ghost" bindtap="cancelOrder">取消订单</view>
+        <view class="action-primary" bindtap="acceptOrder">接单备餐</view>
+      </block>
+      <view wx:elif="{{isMerchant && order.status === 'accepted'}}" class="action-primary full" bindtap="readyOrder">标记备餐完成</view>
+
+      <!-- 骑手操作 -->
+      <view wx:if="{{isRider && order.status === 'ready'}}" class="action-primary full" bindtap="pickupOrder">抢单并取餐</view>
+      <view wx:elif="{{isRider && order.status === 'delivering'}}" class="action-primary full" bindtap="deliverOrder">确认送达</view>
+    </view>
+  </block>
+</view>

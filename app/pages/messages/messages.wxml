@@ -1,0 +1,37 @@
+<view class="page" wx:if="{{authState === 'signed-in'}}">
+  <view class="between head-row">
+    <text class="title">消息通知</text>
+    <text class="mark-all" bindtap="markAllRead">全部已读</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">正在加载消息…</view>
+  <view wx:elif="{{error}}" class="error-banner">{{error}}</view>
+  <view wx:elif="{{notifications.length === 0}}" class="empty">
+    <text class="empty-icon">🔕</text>
+    <text class="empty-text">暂无消息通知</text>
+  </view>
+  <view wx:else class="msg-list">
+    <view class="msg-item {{item.is_read ? '' : 'msg-unread'}}"
+      wx:for="{{notifications}}" wx:key="id"
+      data-order="{{item.order_id}}" data-nid="{{item.id}}" bindtap="goOrder">
+      <view class="msg-icon">{{item.icon}}</view>
+      <view class="msg-body">
+        <view class="between">
+          <text class="msg-title">{{item.title}}</text>
+          <text class="muted">{{item.time}}</text>
+        </view>
+        <text class="msg-content">{{item.content}}</text>
+        <text wx:if="{{item.order_id}}" class="msg-link">查看订单 ›</text>
+      </view>
+      <view wx:if="{{!item.is_read}}" class="unread-dot"></view>
+    </view>
+  </view>
+</view>
+
+<view class="page auth-page" wx:elif="{{authState === 'checking'}}">
+  <view class="loading">正在检查登录状态…</view>
+</view>
+
+<view class="page auth-page" wx:else>
+  <login-panel bind:signedin="onSignedIn" />
+</view>

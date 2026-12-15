@@ -1,0 +1,99 @@
+<view class="page">
+  <view class="shop-head" wx:if="{{merchant}}">
+    <view class="shop-icon">🏪</view>
+    <view>
+      <text class="shop-name">{{merchant.name}}</text>
+      <text class="muted">{{merchant.category}} · 管理中</text>
+    </view>
+  </view>
+
+  <view class="role-tabs">
+    <view class="role-tab {{activeTab === 'dishes' ? 'role-active' : ''}}" data-tab="dishes" bindtap="onTabTap">菜品管理</view>
+    <view class="role-tab {{activeTab === 'orders' ? 'role-active' : ''}}" data-tab="orders" bindtap="onTabTap">订单管理</view>
+  </view>
+
+  <!-- 菜品管理 -->
+  <block wx:if="{{activeTab === 'dishes'}}">
+    <view class="between add-row">
+      <text class="section-title">菜品列表（{{dishList.length}}）</text>
+      <view class="add-btn" bindtap="openDishForm">+ 新增菜品</view>
+    </view>
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+    <view wx:elif="{{dishList.length === 0}}" class="empty">
+      <text class="empty-icon">🍽️</text>
+      <text class="empty-text">还没有菜品，点击新增上架</text>
+    </view>
+    <view class="dish-manage" wx:for="{{dishList}}" wx:key="id">
+      <view class="dm-emoji">🍲</view>
+      <view class="dm-info">
+        <view class="between">
+          <text class="dm-name">{{item.name}}</text>
+          <text class="dm-status {{item.status === 'on' ? 'on' : ''}}">{{item.status === 'on' ? '上架中' : '已下架'}}</text>
+        </view>
+        <text class="muted">{{item.category}} · 库存 {{item.stock}}</text>
+        <view class="between dm-foot">
+          <text class="money">{{item.price}}</text>
+          <view class="dm-actions">
+            <text class="dm-link" data-id="{{item.id}}" bindtap="editDish">编辑</text>
+            <text class="dm-link" data-id="{{item.id}}" bindtap="toggleDish">{{item.status === 'on' ? '下架' : '上架'}}</text>
+            <text class="dm-link danger" data-id="{{item.id}}" bindtap="removeDish">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 订单管理 -->
+  <block wx:else>
+    <view wx:if="{{orderList.length === 0}}" class="empty">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无新订单</text>
+    </view>
+    <view class="order-card" wx:for="{{orderList}}" wx:key="id" data-id="{{item.id}}" bindtap="goOrderDetail">
+      <view class="between">
+        <text class="order-no">订单 {{item.order_no}}</text>
+        <text class="status-tag">{{item.statusText}}</text>
+      </view>
+      <view class="order-items">{{item.itemSummary}}</view>
+      <view class="between">
+        <text class="muted">{{item.contact_name}} · {{item.delivery_point}}</text>
+        <text class="money">{{item.totalWithFee}}</text>
+      </view>
+      <view wx:if="{{item.reserve_time}}" class="reserve-mark">⏰ 预定 {{item.reserve_time}}</view>
+      <view class="order-hint">点击查看并处理 ›</view>
+    </view>
+  </block>
+
+  <!-- 菜品编辑弹层 -->
+  <view wx:if="{{showDishForm}}" class="modal-mask" bindtap="closeDishForm">
+    <view class="modal" catchtap="noop">
+      <view class="modal-title">{{editingId ? '编辑菜品' : '新增菜品'}}</view>
+      <view class="form-row">
+        <text class="form-label">名称</text>
+        <input class="form-input" placeholder="菜品名称" value="{{dishName}}" data-field="dishName" bindinput="onFieldInput" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">价格</text>
+        <input class="form-input" type="digit" placeholder="0.00" value="{{dishPrice}}" data-field="dishPrice" bindinput="onFieldInput" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">分类</text>
+        <picker range="{{categories}}" value="{{catIndex}}" bindchange="onCatChange">
+          <view class="picker-value">{{dishCategory}} ›</view>
+        </picker>
+      </view>
+      <view class="form-row">
+        <text class="form-label">库存</text>
+        <input class="form-input" type="number" value="{{dishStock}}" data-field="dishStock" bindinput="onFieldInput" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">描述</text>
+        <input class="form-input" placeholder="选填" value="{{dishDesc}}" data-field="dishDesc" bindinput="onFieldInput" />
+      </view>
+      <view class="modal-actions">
+        <view class="modal-cancel" bindtap="closeDishForm">取消</view>
+        <view class="modal-save" bindtap="saveDish">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

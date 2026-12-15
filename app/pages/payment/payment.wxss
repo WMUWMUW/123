@@ -1,0 +1,135 @@
+.page {
+  padding-bottom: 180rpx;
+}
+
+.pay-card {
+  padding: 40rpx;
+  background: linear-gradient(160deg, #ff8a5b, #ff5a36);
+  border-radius: 24rpx;
+  color: #ffffff;
+  box-shadow: 0 8rpx 24rpx rgba(255, 106, 61, 0.25);
+}
+
+.pay-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pay-label {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.pay-num {
+  margin-top: 12rpx;
+  font-size: 72rpx;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.pay-num::before {
+  font-size: 44rpx;
+}
+
+.pay-card .divider {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.pay-card .muted {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.pay-row {
+  padding: 10rpx 0;
+  font-size: 28rpx;
+}
+
+.order-no {
+  font-size: 24rpx;
+}
+
+.pay-method {
+  padding: 12rpx 0;
+}
+
+.method-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  background: #e8f8ef;
+  font-size: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.method-info {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.method-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.radio {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 2rpx solid #d8dbe0;
+  color: #ffffff;
+  text-align: center;
+  line-height: 36rpx;
+}
+
+.radio.checked {
+  background: #ff6a3d;
+  border-color: #ff6a3d;
+}
+
+.pay-tip {
+  margin-top: 32rpx;
+  padding: 24rpx;
+  background: #fff8f0;
+  border-radius: 16rpx;
+  color: #b07a3c;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.pay-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 32rpx;
+  background: #ffffff;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.bottom-amount {
+  font-size: 28rpx;
+}
+
+.big {
+  font-size: 40rpx;
+}
+
+.pay-btn {
+  padding: 22rpx 56rpx;
+  background: #ff6a3d;
+  color: #ffffff;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.pay-btn.disabled {
+  background: #d8dbe0;
+}
